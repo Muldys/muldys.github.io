@@ -1,0 +1,132 @@
+/* A single pinned viewport. The anchor stays in normal document coordinates. */
+html {scrollbar-width:thin; scrollbar-color:#815bb5 #090710}
+.flight {position:relative; isolation:isolate; background:#06030d; --screen:max(560px,100svh)}
+.pin {position:relative; overflow:hidden}
+#projects {position:absolute; bottom:0; width:100%; height:var(--screen); pointer-events:none}
+.horizon,.fx,.universe,.map,.sky,.paths,.system-ui {position:absolute; inset:0; width:100%; height:100%}
+.horizon {z-index:-3; isolation:isolate; transform-origin:74.8% 49%}
+.scrim {pointer-events:none}
+.fx {pointer-events:none; display:none; z-index:2}
+.flying {height:calc(var(--screen) + 205svh)}
+.flying .pin {position:sticky; top:0; height:var(--screen)}
+.flying .system,.flying .hero {position:absolute; inset:0; height:100%}
+.flying .fx {display:block}
+h1.assembled span {animation:none}
+.flying .hero.leaving h1 span { transition:none; transform:none; filter:none}
+@media (max-aspect-ratio:1/1) {
+ .horizon {transform-origin:51% 32%}
+}
+.passage:not([hidden]) {
+ position:absolute; bottom:5%; left:50%; translate:-50% 0; z-index:3; display:flex;
+ align-items:center; gap:16px; color:#f5ebff; text-transform:uppercase;
+ font:11px monospace; letter-spacing:1.6px; white-space:nowrap; text-shadow:0 1px 5px #090710
+}
+.passage a {padding:10px 0}
+.passage a:first-child {font:19px Arial; padding:8px 10px}
+.track {background:#d1b8ff47; height:2px; width:clamp(72px,12vw,165px)}
+.track i {display:block; height:100%; background:#dbbdff; box-shadow:0 0 8px #b15fff; transform-origin:left}
+
+/* Solar system */
+.system {position:relative; height:var(--screen); overflow:hidden; isolation:isolate}
+.system-ui {pointer-events:none}
+.system-ui a {pointer-events:auto}
+.system-head {position:absolute; left:7%; top:8%}
+.system-head h2 {margin:18px 0 10px; font-size:clamp(46px,min(5.5vw,9vh),105px); line-height:1}
+.system-head p {font-size:clamp(15px,1.25vw,22px); margin:0}
+.up,.close {
+ position:absolute; right:6%; top:8%; display:grid; place-items:center;
+ width:48px; height:48px; border:1px solid #e1ccff50; background:#10082077;
+ border-radius:50%; font:25px Arial
+}
+.up:hover,.close:hover,.passage a:hover {background:#422672; color:white; border-color:#be91fb}
+#contacts {position:relative; min-height:46svh; background:linear-gradient(150deg,#150b29,#07050f 75%)}
+#contacts .up {top:10vh}
+.sky {background:center/cover url(nebula.webp)}
+.map {isolation:isolate}
+.paths {color:#b4a1ef5e; pointer-events:none}
+.sun {
+ width:min(3vw,5.5vh); aspect-ratio:1; position:absolute; left:52.36%; top:53.45%;
+ translate:-50% -50%; border-radius:50%; background:radial-gradient(circle at 45% 45%,white 30%,#f8daff 58%,#d1a2ff);
+ box-shadow:0 0 7px 2px #fff,0 0 22px 9px #ddb5ff,0 0 55px 25px #a350ffa1,0 0 135px 60px #7f38e669;
+ pointer-events:none
+}
+.sun:before,.sun:after {
+ content:""; position:absolute; inset:42% -600%; transform:rotate(-16deg);
+ background:radial-gradient(ellipse,#fff9ff 2%,#d2afff80 28%,transparent 68%)
+}
+.sun:after {inset:47% -330%; transform:rotate(74deg)}
+.violet {
+ --x:22%; --y:66%; --size:min(17vw,26svh); --light:#b98cff;
+ --halo:rgba(143,62,255,.32)
+}
+.ice {
+ --x:47.7%; --y:26.8%; --size:min(8vw,13svh); --light:#9bcfff;
+ --halo:rgba(104,170,255,.3)
+}
+.rose {
+ --x:77%; --y:47%; --size:min(13.5vw,21svh); --light:#ff94d3;
+ --halo:rgba(230,68,184,.26)
+}
+.planet {
+ position:absolute; left:var(--x); top:var(--y); width:var(--size); height:var(--size);
+ translate:-50% -50%; border:none; padding:0; background:none; border-radius:50%;
+ transition:opacity .42s,transform .85s cubic-bezier(.16,.76,.18,1)
+}
+.sphere {
+ display:block; position:relative; width:100%; height:100%; border-radius:50%; isolation:isolate;
+ box-shadow:0 0 45px var(--halo); transition:transform .55s,box-shadow .45s
+}
+.sphere img {width:100%;height:100%;display:block;pointer-events:none}
+.violet .sphere:before,.violet .sphere:after {
+ content:""; position:absolute; inset:-45%; transform:rotate(-22deg) scaleY(.245);
+ background:radial-gradient(circle,transparent 42%,#c194ff44 42.5%,#b5a3f288 44%,#8d70de85 45.4%,transparent 45.8%,#af98ea72 46%,#f8dfffaa 47%,#8665ce91 48%,#c1a8ffae 49%,#7551ce80 49.5%,#a37edec4 52%,#fff5ffb5 52.3%,#876ddcad 53%,transparent 53.6% 54.7%,#ae81ffbb 55%,#c3a9ff80 56%,#9f78ff22 58%,transparent 59%,#c8a9ff66 59.4%,transparent 59.7%);
+ pointer-events:none
+}
+.violet .sphere:before {z-index:-1}
+.violet .sphere:after {clip-path:inset(50% 0 0 0)}
+
+.planet:focus-visible {outline:1px solid var(--light); outline-offset:8px}
+@media(hover:hover){
+ .system:not(.picked) .planet:hover .sphere {transform:scale(1.09); box-shadow:0 0 65px var(--halo),0 0 14px var(--halo)}
+}
+.picked .planet[aria-expanded=true] {transform:translate(var(--dx),var(--dy)) scale(var(--zoom)); z-index:1}
+.picked .planet[aria-expanded=false] {opacity:0; transform:scale(.45)}
+.picked .system-ui,.picked .sun,.picked .paths {opacity:0!important}
+.sun,.paths,.system-ui {transition:opacity .35s}
+.flying .system-ui {transition:none}
+.flying .map {transform-origin:52.36% 53.45%}
+#detail {
+ position:fixed; inset:0; margin:0; border:0; padding:0; width:100%; height:100%;
+ max-width:none; max-height:none; background:transparent; color:inherit; overflow-y:auto
+}
+html:has(#detail[open]) {overflow:hidden}
+.close {font-size:29px; z-index:2; top:4%}
+ position:relative; margin-left:51%; width:min(39%,70vh); min-height:100%;
+ display:flex; flex-direction:column; justify-content:center; align-items:flex-start;
+ padding:9vh 0 6vh; animation:enter .55s ease-out both
+}
+@media(max-aspect-ratio:1/1),(max-width:760px) {
+ .system-head {top:6%}
+ .system-head h2 {font-size:clamp(32px,9vw,54px); margin:13px 0 7px}
+ .system-head p {font-size:14px}
+ .up,.close {width:40px;height:40px;top:5%}
+ .paths {width:158%; left:-29%; transform:rotate(43deg)}
+ .violet {--x:26%; --y:39%; --size:min(28vw,15svh)}
+ .ice {--x:35%; --y:74%; --size:min(18vw,10svh)}
+ .rose {--x:75%; --y:55%; --size:min(24vw,14svh)}
+ .sun {width:4vw; left:51%; top:48%}
+}
+@media(max-height:650px) and (min-aspect-ratio:1/1) and (min-width:761px) {
+ .system-head h2 {font-size:40px}
+}
+@media(prefers-reduced-motion:reduce){
+ .planet:hover .sphere {transform:none!important}
+ .art.still {transform:none!important}
+}
+#detail::backdrop {background:transparent}
+.socials {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:16px;max-width:680px}
+.socials>* {display:flex;align-items:center;justify-content:space-between;text-align:left;background:#1a102f88;border:1px solid #c395ff44;border-radius:20px;padding:20px 24px;color:#c5a5ff;font-size:14px}
+.socials strong {display:block;margin-top:6px;color:white;font-size:22px;user-select:text}
+.socials a span:last-child {font-size:25px}
+.socials>*:is(:hover,:focus-visible) {background:#332053;border-color:#c395ff;transform:translateY(-2px)}
+#copy-status {min-height:22px;margin-top:14px;color:#d4beff;font-size:14px}
