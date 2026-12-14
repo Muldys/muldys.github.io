@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MULDYS — личная страница</title>
+<link rel="icon" type="image/webp" href="avatar.webp">
+<style>
+@font-face{font-family:Anton;src:url(anton.ttf)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:#090710;color:#faf7ff;font:16px Arial,sans-serif}
+body,h1,h2{margin:0}
+a,button{color:inherit;text-decoration:none;transition:.25s}
+button{cursor:pointer;font:inherit}
+.hero{height:100svh;min-height:560px;position:relative;overflow:hidden;isolation:isolate;display:grid;align-items:center;padding:0 7vw}
+.art,.scrim{position:absolute;inset:0;width:100%;height:100%;z-index:-2;background:center/cover url(space.jpg)}
+.scrim{content:"";z-index:-1;background:linear-gradient(0deg,#090710,transparent 17%),linear-gradient(90deg,#090710aa,#09071099 46%,transparent 61%)}
+header,footer{position:absolute;left:6%;right:6%;display:flex;align-items:center;justify-content:space-between}
+header{top:4.5%;font-size:14px}
+.avatar{width:clamp(50px,5vw,68px);height:auto;border-radius:50%;box-shadow:0 0 0 1px #cfadff,0 0 22px #9945ff77}
+nav{display:flex;gap:10px;position:absolute;left:50%;translate:-50% 0}
+nav a{display:flex;align-items:center;gap:9px;padding:12px 19px;border-radius:32px;border:1px solid #c596ff50;background:linear-gradient(115deg,#291842e6,#130c23ed);box-shadow:inset 0 1px #ffffff0f,0 4px 16px #08031238;color:#f5edff;font-weight:500;transition:box-shadow .24s,border-color .24s,background-color .24s}
+nav svg{width:19px;height:19px;fill:none;stroke:#c49aff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .28s,stroke .24s}
+nav a:is(:hover,:focus-visible){border-color:#ceabff;box-shadow:inset 0 0 20px #9945ff50,0 0 19px #a95cff40}
+nav a:is(:hover,:focus-visible) svg{stroke:#f2dfff;transform:rotate(-12deg) scale(1.13)}
+nav a:active{box-shadow:inset 0 0 26px #b97cff99}
+@media(max-width:720px){nav{display:none}}
+footer a:hover{color:#c299ff}
+#sound,.cta{border:1px solid #ffffff40;border-radius:32px;background:#120d20a6;display:inline-flex;align-items:center;gap:13px;padding:12px 19px}
+#sound:hover,.cta:hover{background:#40266c;transform:translateY(-2px)}
+button svg{stroke:#cca1ff;stroke-width:2}
+button[aria-pressed=true] svg{animation:pulse .65s infinite alternate}
+@keyframes pulse{to{transform:scaleY(.5)}}
+small,footer{font:12px monospace;letter-spacing:2px;text-transform:uppercase;color:#c49aff}
+small{display:flex;align-items:center;gap:14px}
+small:before{content:'';width:36px;height:1px;background:currentColor}
+h1{font:normal min(15vw,25vh)/1.16 Anton;letter-spacing:-.025em;margin:2.5vh 0 3.5vh -.02em;display:flex;width:fit-content;perspective:900px}
+.actions{display:flex;gap:14px}
+.cta{padding:16px 26px;font-size:15px;gap:20px}
+.cta:first-child{background:#b88aff;color:#150924;border-color:transparent;font-weight:bold}
+.cta:first-child:hover{background:#d7baff}
+footer{bottom:5%;color:#dbd0ee;font-size:11px}
+footer a{display:flex;align-items:center;gap:12px}
+footer b{font:22px Arial;color:#c096ff}
+#contacts{padding:10vh 7vw;border-top:1px solid #2b2339}
+h2{font-size:clamp(36px,6vw,90px);letter-spacing:-.05em;margin:24px 0}
+p{color:#c9bddc;line-height:1.6}
+@media(max-aspect-ratio:1/1){
+.art{background-image:url(space-mobile.jpg)}
+.scrim{background:linear-gradient(transparent 39%,#090710b0 64%,#090710 98%)}
+main{align-self:end;margin-bottom:16svh}
+h1{font-size:24vw}
+nav{display:none}
+.cta{padding:14px 17px;font-size:14px;gap:9px}
+footer,small{font-size:10px;letter-spacing:1px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+h1 span{
+ --side:-1;
+ background:linear-gradient(155deg,#fff 35%,#d5bbff 90%);
+ background-clip:text;color:transparent;
+ animation:assemble 1.15s cubic-bezier(.19,.85,.23,1) both;
+ transition:transform .48s cubic-bezier(.2,.8,.2,1),filter .4s;
+}
+h1 span+span{
+ --side:1;
+ background-image:linear-gradient(145deg,#ecdfff 10%,#b181ff 58%,#8751ee);
+ animation-delay:.1s;
+}
+@keyframes assemble{
+ from{opacity:0;translate:calc(var(--side)*32%) calc(var(--side)*50%);rotate:y calc(var(--side)*62deg);filter:blur(14px)}
+ 65%{opacity:1;translate:calc(var(--side)*1%) 0;rotate:y 0deg;filter:drop-shadow(0 0 16px #ab68ff99)}
+ to{opacity:1;translate:0 0;rotate:y 0deg}
+}
+#orbit{display:none}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ h1:hover span{transform:translate(calc(var(--side)*.04em),calc(var(--side)*.045em)) rotate(calc(var(--side)*2deg));filter:drop-shadow(0 0 14px #b060ff80)}
+ html.custom,html.custom *{cursor:none}
+ .custom #orbit{
+  display:block;position:fixed;left:0;top:0;z-index:100;pointer-events:none;
+  width:18px;height:18px;margin:-9px;border-radius:50%;
+  background:#080311;border:1.5px solid white;
+  box-shadow:0 0 4px #fff,0 0 11px 3px #8f37ff,inset 0 0 5px #8f37ff;
+  will-change:translate;transition:scale .18s;
+ }
+ #orbit:before,#orbit:after{content:"";position:absolute;inset:3px -9px;border:1.5px solid #e6c6ff;border-radius:50%;box-shadow:0 0 4px #a441ff;transform:rotate(-25deg)}
+ #orbit:after{inset:-6px;border:0;box-shadow:none;background:radial-gradient(circle at 50% 2px,#fff 1px,#c389ff 2px,transparent 3px);animation:spin 2.4s linear infinite}
+ body:has(a:hover,button:hover) #orbit{scale:1.45}
+ body:has(nav a:hover) #orbit{scale:.68;opacity:.72}
+ body:active #orbit{scale:.72}
+}
+@keyframes spin{to{transform:rotate(335deg)}}
+.art.still{background-position:74.8% 49%}
+@media(max-aspect-ratio:1/1){.art.still{background-position:51% 32%}}
+@media(prefers-reduced-motion:no-preference){
+ .art.still{scale:1.025;transition:transform .65s ease-out;will-change:transform}
+}
+</style>
+<link rel="stylesheet" href="flight.css">
+</head>
+<body>
+<div id="home" class="flight">
+<div id="projects" aria-hidden="true"></div>
+<div class="pin">
+<div class="hero">
+<div class="horizon">
+<canvas class="art" aria-hidden="true"></canvas>
+</div>
+<div class="scrim"></div>
+<header>
+<img class="avatar" src="avatar.webp" width="64" height="64" alt="Аватар MULDYS">
+<nav aria-label="Основное меню">
+ <a href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M5 10C-6 19 6 19 15 13S23 3 17 6"/></svg>Проекты</a>
+ <a href="#contacts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a9 8.5 0 0 1-12.4 7.9L3 21l1.5-5A9 8.5 0 1 1 21 11.5Z"/><path d="M8 11.5h.2m3.7 0h.2m3.7 0h.2" stroke-width="2.4"/></svg>Контакты</a>
+</nav>
+<button id="sound" aria-pressed="false"><svg width="20" height="18" viewBox="0 0 20 18"><path d="M2 7v4M6 3v12M10 0v18M14 5v8M18 7v4" fill="none"/></svg><span>Звук выкл</span></button>
+</header>
+<main>
+<small>Личная страница</small>
+<h1 aria-label="MULDYS"><span>MUL</span><span>DYS</span></h1>
+<div class="actions"><a class="cta" href="#projects">Мои проекты <svg width="17" height="17"><path d="M2 3l12 12M4 15h10V5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a>
+<a class="cta" href="#contacts">Контакты <svg width="17" height="17"><path d="M2 15 15 2M4 2h11v11" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a></div>
+</main>
+<footer><a href="#projects"><b>↓</b> Листай вниз</a><div>MSK &nbsp; <time></time></div></footer>
+</div>
+<canvas class="fx" aria-hidden="true"></canvas>
+<div class="passage" hidden>
+ <a href="#home" aria-label="На главную">↑</a>
+ <div class="track"><i></i></div>
+ <a href="#projects">К проектам &nbsp; ↓</a>
+</div>
+<section class="system" aria-labelledby="system-title">
+ <div class="universe">
+  <div class="sky"></div>
+  <div class="map">
+   <svg class="paths" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+     <g transform="rotate(-16 754 481)" fill="none" stroke="currentColor" stroke-width="1">
+      <ellipse cx="754" cy="481" rx="304" ry="94"/>
+      <ellipse cx="754" cy="481" rx="455" ry="166"/>
+      <ellipse cx="754" cy="481" rx="686" ry="247"/>
+      <ellipse cx="754" cy="481" rx="935" ry="341"/>
+      <g fill="#e1cdff" stroke="none">
+       <circle cx="450" cy="481" r="3"/><circle cx="754" cy="647" r="3.3"/>
+       <circle cx="1440" cy="481" r="3"/><circle cx="754" cy="234" r="2.8"/>
+       <circle cx="1290" cy="635" r="2.8"/><circle cx="125" cy="384" r="2"/>
+      </g>
+     </g>
+   </svg>
+   <div class="sun" aria-hidden="true"></div>
+   <button class="planet violet" aria-label="Фиолетовая планета" aria-haspopup="dialog">
+    <span class="sphere"><img src="planets/violet.webp" alt=""></span>
+   </button>
+   <button class="planet ice" aria-label="Ледяная планета" aria-haspopup="dialog">
+    <span class="sphere"><img src="planets/ice.webp" alt=""></span>
+   </button>
+   <button class="planet rose" aria-label="Розовая планета" aria-haspopup="dialog">
+    <span class="sphere"><img src="planets/rose.webp" alt=""></span>
+   </button>
+  </div>
+ </div>
+ <div class="system-ui">
+  <div class="system-head">
+   <small>01 / Проекты</small>
+   <h2 id="system-title">Мои проекты</h2>
+   <p>Проектов пока нет</p>
+  </div>
+  <a class="up" href="#home" aria-label="На главную">↑</a>
+  <footer><a href="#contacts"><b>↓</b> Контакты</a><div>MSK &nbsp; <time></time></div></footer>
+ </div>
+</section>
+</div>
+</div>
+<section id="contacts">
+ <small>02 / Связь</small><h2>Контакты</h2>
+ <div class="socials">
+  <button type="button" id="discord" aria-label="Скопировать ник Discord muldys">
+   <span>Discord <strong>muldys</strong></span>
+   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/></svg>
+  </button>
+  <a href="https://t.me/muldyss" target="_blank" rel="noopener noreferrer">
+   <span>Telegram <strong>@muldyss</strong></span><span aria-hidden="true">↗</span>
+  </a>
+ </div>
+ <div id="copy-status" role="status"></div>
+ <a href="#home" class="up" aria-label="Вернуться на главную">↑</a>
+</section>
+<dialog id="detail" aria-label="Просмотр планеты">
+ <button class="close" aria-label="Закрыть просмотр" autofocus>×</button>
+</dialog>
+<div id="orbit" aria-hidden="true"></div>
+<script>
+const discord=document.querySelector('#discord')
+const copyStatus=document.querySelector('#copy-status')
+let resetStatus
+discord.onclick=async()=>{
+ const handle=discord.querySelector('strong')
+ try {
+  await navigator.clipboard.writeText(handle.textContent)
+  copyStatus.textContent='Ник Discord скопирован'
+ } catch {
+  const range=document.createRange()
+  range.selectNodeContents(handle)
+  const selection=window.getSelection()
+  selection.removeAllRanges()
+  selection.addRange(range)
+  copyStatus.textContent='Скопируй ник вручную — '+handle.textContent
+ }
+ clearTimeout(resetStatus)
+ resetStatus=setTimeout(()=>copyStatus.textContent='',3500)
+}
+const orbit=document.querySelector('#orbit')
+const root=document.documentElement
+function resetCursor(){root.classList.remove('custom')}
+document.addEventListener('pointermove',event=>{
+ if(event.pointerType!=='mouse')return resetCursor()
+ orbit.style.translate=event.clientX+'px '+event.clientY+'px'
+ root.classList.add('custom')
+})
+root.addEventListener('pointerleave',resetCursor)
+window.addEventListener('blur',resetCursor)
+const clocks=document.querySelectorAll('time'), button=document.querySelector('#sound')
+const moscow=new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',timeStyle:'medium'})
+function tick(){
+ const value=moscow.format(new Date())
+ for(const clock of clocks)clock.textContent=value
+}
+tick()
+setInterval(tick,1000)
+let audio
+button.onclick=()=>{
+ if(audio){
+ const old=audio
+ old.volume.gain.setTargetAtTime(0,old.currentTime,.08)
+ setTimeout(()=>old.close(),500)
+ audio=null
+ }else{
+ audio=new AudioContext()
+ const volume=audio.volume=audio.createGain()
+ volume.connect(audio.destination)
+ volume.gain.value=0
+ volume.gain.setTargetAtTime(.034,audio.currentTime,.6)
+ ;[110,164.81,220.3,261.63,329.63,493.88].forEach((freq,i)=>{
+ const osc=audio.createOscillator(), wave=audio.createOscillator(), depth=audio.createGain(), gain=audio.createGain()
+ osc.frequency.value=freq
+ wave.frequency.value=.043+i*.026
+ depth.gain.value=gain.gain.value=.65-i*.09
+ wave.connect(depth).connect(gain.gain)
+ osc.connect(gain).connect(volume)
+ wave.start()
+ osc.start()
+ })
+ }
+ button.setAttribute('aria-pressed',String(!!audio))
+ button.querySelector('span').textContent=audio?'Звук вкл':'Звук выкл'
+}
+</script>
+<script src="space.js"></script>
+<script src="warp.js"></script>
+<script src="flight.js"></script>
+</body>
+</html>
